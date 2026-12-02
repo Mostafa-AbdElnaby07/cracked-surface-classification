@@ -1,0 +1,15 @@
+{
+  "computed_from_split": "train_only_no_augmentation",
+  "num_training_images": 66135,
+  "random_seed": 42,
+  "mean": [
+    0.659475,
+    0.650341,
+    0.633563
+  ],
+  "std": [
+    0.121851,
+    0.118776,
+    0.120162
+  ]
+}
