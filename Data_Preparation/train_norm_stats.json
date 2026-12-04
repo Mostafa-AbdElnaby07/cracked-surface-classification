@@ -1,15 +1,16 @@
 {
-  "computed_from_split": "train_only_no_augmentation",
-  "num_training_images": 66135,
-  "random_seed": 42,
+  "computed_from": "train_only_no_augmentation",
+  "img_size": 224,
+  "num_training_images": 66114,
+  "manifest_fingerprint": "749bcfa63b9626c9",
   "mean": [
-    0.659475,
-    0.650341,
-    0.633563
+    0.661673,
+    0.651913,
+    0.633942
   ],
   "std": [
-    0.121851,
-    0.118776,
-    0.120162
+    0.121713,
+    0.118729,
+    0.1202
   ]
 }
