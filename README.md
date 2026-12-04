@@ -1,34 +1,34 @@
 # Cracked vs. Non-Cracked Surface Classification (`NN_Project`)
 
-Shared leakage-free data preparation pipeline, Pretrained CNN (`ResNet18`) baseline, and SDNET `256x256` improvement study for the four course model teams (**FFNN, LSTM, Custom CNN, Pretrained CNN**).
+Shared leakage-free data preparation pipeline, Pretrained CNN (`ResNet18`) baseline, and SDNET `256x256` optimization study for the four course model teams (**FFNN, LSTM, Custom CNN, Pretrained CNN**).
 
 ## 1. Repository Structure
 ```text
 NN_Project/
 ├── Dataset/
-│   └── Original/                     # Read-only raw images (Cracked/ & Non Cracked/)
+│   └── Original/                                 # Read-only raw images (Cracked/ & Non Cracked/)
 ├── Data_Preparation/
-│   ├── split_manifest.csv            # Official group-aware 70/15/15 split (94,479 images, 31,485 groups)
-│   ├── dataset_statistics.csv        # Image metadata, BPP, and intensity statistics
-│   ├── cleaning_report.csv           # Integrity & SHA-256 duplicate audit
-│   ├── near_duplicates_audit.csv     # dHash + dihedral symmetry near-duplicate audit
-│   └── train_norm_stats.json         # Train-only RGB mean/std with manifest fingerprint
-├── 01_Data_Preparation_and_EDA.ipynb # Shared data preparation & team handover notebook
-├── 02_Pretrained_CNN_Model.ipynb     # Historical 224x224 ResNet18 baseline & 16-run screening
-├── 03_Improve_256.ipynb              # SDNET 256x256 improvements, calibration & bootstrap CIs
-├── 03_Data_Preparation_Report.pdf    # Arabic Data Preparation technical report
-├── 04_Pretrained_CNN_Report.pdf      # Arabic Pretrained CNN & SDNET 256x256 report
-├── checkpoints/                      # Saved checkpoints & experiment logs (excluded from Git)
-├── report_figures/                   # Generated plots for reports (excluded from Git)
+│   ├── split_manifest.csv                        # Official group-aware 70/15/15 split (94,479 images, 31,485 groups)
+│   ├── dataset_statistics.csv                    # Image metadata, BPP, and intensity statistics
+│   ├── cleaning_report.csv                       # Integrity & SHA-256 duplicate audit
+│   ├── near_duplicates_audit.csv                 # dHash + dihedral symmetry near-duplicate audit
+│   └── train_norm_stats.json                     # Train-only RGB mean/std with manifest fingerprint
+├── 01_Data_Preparation_and_EDA.ipynb             # Shared data preparation, EDA & team handover
+├── 02_ResNet18_Baseline.ipynb                    # 224x224 ResNet18 baseline & 16-run screening
+├── 03_ResNet18_SDNET_256_Optimization.ipynb      # SDNET 256x256 improvements, calibration & bootstrap CIs
+├── checkpoints/                                  # Saved checkpoints & experiment logs (excluded from Git)
+├── report_figures/                               # Generated plots (excluded from Git)
 ├── requirements.txt
 └── .gitignore
 ```
 
+*(Local Arabic technical documentation is consolidated in `Surface_Crack_Classification_Report.pdf`, excluded from Git via `.gitignore`.)*
+
 ## 2. Official Dataset & Shared Rules (All 4 Teams)
-* **Direct Manifest Loading (No `Dataset/Processed/`):** Do **not** copy images into `Dataset/Processed/`. Read image paths directly from `Data_Preparation/split_manifest.csv` pointing to `Dataset/Original/`.
+* **Direct Manifest Loading (No `Dataset/Processed/`):** Read image paths directly from `Data_Preparation/split_manifest.csv` pointing to `Dataset/Original/`.
 * **Fixed Class Mapping:** `CLASS_TO_IDX = {"Non Cracked": 0, "Cracked": 1}` (`Cracked = 1` is the positive class).
 * **Official Split (`sha256=749bcfa63b9626c9`):** `train = 66,114` (`70.0%`), `val = 14,055` (`14.9%`), `test = 14,310` (`15.1%`). Never create new random splits or tune hyperparameters/thresholds on `test`.
-* **Resolution-Aware Reporting:** Always report metrics overall and separately for `227x227` (METU-style) and `256x256` (SDNET-style) so high accuracy on `227x227` does not mask lower crack recall on `256x256`.
+* **Resolution-Aware Reporting:** Always report metrics overall and separately for `227x227` (METU-style) and `256x256` (SDNET-style).
 
 | Team | Model | Recommended `img_size` | Normalization | Input Tensor Shape |
 |---|---|---|---|---|
