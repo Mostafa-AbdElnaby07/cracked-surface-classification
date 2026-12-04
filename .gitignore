@@ -1,4 +1,4 @@
-﻿.venv/
+.venv/
 venv/
 .env
 __pycache__/
@@ -12,6 +12,8 @@ report_figures/
 *.ckpt
 *.h5
 *.pdf
+*.html
+*.tmp
 .DS_Store
 Thumbs.db
 .vscode/
